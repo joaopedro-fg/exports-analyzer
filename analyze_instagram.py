@@ -51,11 +51,9 @@ DATA_TYPES: list[tuple[str, list[str]]] = [
     ]),
     ("Liked Comments", [
         "your_instagram_activity/likes/liked_comments.html",
-        "your_instagram_activity/story_interactions/liked_comments.html",
     ]),
     ("Liked Posts", [
         "your_instagram_activity/likes/liked_posts.html",
-        "your_instagram_activity/story_interactions/liked_posts.html",
     ]),
     ("Posts Viewed", [
         "ads_information/ads_and_topics/posts_viewed.html",
