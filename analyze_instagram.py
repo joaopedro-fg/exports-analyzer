@@ -85,6 +85,18 @@ DATA_TYPES: list[tuple[str, list[str]]] = [
     ("Reposts", [
         "your_instagram_activity/media/reposts.html",
     ]),
+    ("Recent Searches", [
+        "logged_information/recent_searches/recent_searches.html",
+    ]),
+    ("Profile Searches", [
+        "logged_information/recent_searches/profile_searches.html",
+    ]),
+    ("Word/Phrase Searches", [
+        "logged_information/recent_searches/word_or_phrase_searches.html",
+    ]),
+    ("Interest Categories", [
+        "your_instagram_activity/ai/interest_categories.html",
+    ]),
 ]
 
 # Regex matching Instagram export timestamp format: "Apr 18, 2026 7:58 pm"
