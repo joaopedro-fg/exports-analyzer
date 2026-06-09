@@ -404,6 +404,60 @@ def main() -> None:
     plot_gantt(agg, BASE_DIR / "instagram_gantt.png")
     plot_span_bars(agg, BASE_DIR / "instagram_span_bars.png")
 
+    # Following count statistics
+    print_following_stats(df)
+
+    # Save per-user following lists
+    save_following_handles(BASE_DIR)
+
+
+def save_following_handles(base_dir: Path) -> None:
+    """Extract every followed handle from each user's following.html and save to CSV."""
+    export_dirs = find_export_dirs(base_dir)
+    rows = []
+    for export_dir in export_dirs:
+        username = extract_username(export_dir)
+        html_path = resolve_path(export_dir, ["connections/followers_and_following/following.html"])
+        if html_path is None:
+            continue
+        try:
+            text = html_path.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        soup = BeautifulSoup(text, "lxml")
+        for a in soup.find_all("a", href=True):
+            href = a["href"]
+            if "instagram.com/_u/" in href:
+                handle = href.rstrip("/").rsplit("/", 1)[-1]
+                rows.append({"User": username, "Following Handle": handle})
+
+    if not rows:
+        print("\nNo following handles found.")
+        return
+
+    out_path = base_dir / "instagram_following_handles.csv"
+    pd.DataFrame(rows).to_csv(out_path, index=False)
+    print(f"\nFollowing handles saved → {out_path}  ({len(rows)} rows)")
+
+
+def print_following_stats(df: pd.DataFrame) -> None:
+    """Print mean / median / std-dev of the number of accounts each user follows."""
+    import numpy as np
+
+    following = df[(df["Data Type"] == "Following") & (df["Count"] > 0)]["Count"]
+
+    print("\n--- Following count statistics (users with data only) ---")
+    if following.empty:
+        print("  No following data found.")
+        return
+
+    print(f"  Users with following data : {len(following)}")
+    print(f"  Mean                      : {following.mean():.1f}")
+    print(f"  Median                    : {following.median():.1f}")
+    print(f"  Std dev                   : {following.std(ddof=1):.1f}")
+    print(f"  Min                       : {following.min()}")
+    print(f"  Max                       : {following.max()}")
+
 
 if __name__ == "__main__":
     main()
